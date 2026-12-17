@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this example, please cite the paper below."
+title: "Mass-Independent Impedance Control for RFSEA — minimal example"
+authors:
+  - family-names: Kim
+    given-names: Kyeongmin
+license: MIT
+preferred-citation:
+  type: article
+  title: "Implementation of Mass-Independent Impedance Control for RFSEA Using a Linkage Arm"
+  authors:
+    - family-names: Kim
+      given-names: Kyeongmin
+    - family-names: Lee
+      given-names: Young Sam
+  journal: "IEEE Access"
+  volume: 7
+  start: 104823
+  end: 104832
+  year: 2019
+  doi: "10.1109/ACCESS.2019.2932091"
