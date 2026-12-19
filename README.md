@@ -1,44 +1,49 @@
-# Mass-Independent Impedance Control for RFSEA — minimal example
+# Mass-Independent Impedance Control for RFSEA — prosthesis simulation
 
-Companion example for:
+Companion simulation for:
 
 > Kyeongmin Kim and Young Sam Lee, "Implementation of Mass-Independent
 > Impedance Control for RFSEA Using a Linkage Arm," *IEEE Access*, vol. 7,
 > pp. 104823–104832, 2019. DOI: [10.1109/ACCESS.2019.2932091](https://doi.org/10.1109/ACCESS.2019.2932091) (open access)
 
-## Why this paper
+## What this is
 
-In a powered lower-limb prosthesis, the load mass varies with the user.
-An impedance controller tuned for one mass renders the wrong impedance
-for another — for example, excessive knee flexion in early stance.
-This paper implements an impedance controller for a reaction force
-sensing elastic actuator (RFSEA) with a linkage arm that operates
-independently of the varying load mass, by:
+A structural simulation of the powered lower-limb prosthesis controller,
+following the firmware architecture (250 Hz loop):
 
-- estimating the load mass online with **recursive least squares (RLS)**,
-- improving measurement accuracy with a **Kalman filter**, and
-- improving force-control tracking with a **disturbance observer (DOB)**.
+- gait state machine (stance → pre-swing → swing flexion → swing
+  extension → pre-landing) with per-state impedance (k, b, equilibrium)
+  at 2.2 km/h,
+- linkage kinematics and moment arm (L1 = 0.303 m, L2 = 0.099 m),
+- disturbance observer, force P control + feedforward, current limit
+  (5.06 A, 897 N), SEA spring (Ks = 194,489 N/m),
+- RLS online estimation of inertia, damping, and load mass from the
+  measured spring-force torque (swing phases), feeding gravity
+  feedforward so the impedance response stays nearly unchanged as load
+  mass varies.
 
-## What's in this repository
+It is **not** a reproduction of hardware experiment data. Parameters not
+in the firmware (shank COM distance, base inertia, motor-drive velocity
+response, external gait torque profile, sensor noise) are assumed and
+marked `ASSUMED` in the code.
 
-`simulate_mass_independent_impedance.py` is a small, self-contained
-1-DOF simulation of the core idea. It is **not** a reproduction of the
-paper's hardware or experimental parameters; the numbers are
-illustrative. In the example, the load mass steps from 8 kg to 16 kg at
-t = 2 s and an unknown 12 N disturbance appears at t = 3 s:
+## Result
 
-- a controller that keeps using the nominal 8 kg mass drifts away from
-  the desired impedance response (RMS error ≈ 50 mm after the change),
-- the RLS-adaptive controller re-estimates the mass (≈ 15.6 kg) and the
-  disturbance (≈ 11.4 N) online and keeps tracking the desired
-  impedance (RMS error ≈ 2.4 mm).
+Peak swing flexion across load masses 2 / 4 / 6 kg:
 
-![Simulation result](mass_independent_impedance.png)
+| Controller | 2 kg | 4 kg | 6 kg | Spread |
+|---|---|---|---|---|
+| Fixed nominal 2 kg | 41.4° | 36.0° | 31.1° | 10.4° |
+| RLS-adaptive | 41.5° | 42.7° | 42.7° | 1.2° |
+
+Mass estimates converge to 2.00 / 3.97 / 5.93 kg.
+
+![Simulation result](prosthesis_impedance.png)
 
 Run it with:
 
 ```bash
-python3 simulate_mass_independent_impedance.py
+python3 simulate_prosthesis_impedance.py
 ```
 
 Requires `numpy` and `matplotlib`.
