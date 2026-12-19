@@ -146,9 +146,10 @@ def simulate(mass_true=4.0, adaptive=True, seed=7):
         # State 3 is a pure damper in the firmware (equilibrium unused),
         # which never brings the reference back for landing; the analytic
         # form with its equilibrium angle is used for every state here.
-        T = tau_ext
-        theta_ref = eq + T / k + (theta0 - eq - T / k) * np.exp(
-            -k / b * (t[i] - t_entry))
+        # Reference is the impedance equilibrium trajectory only. The
+        # external torque acts on the plant; putting T/k in the reference
+        # as well would count it twice and halve the effective stiffness.
+        theta_ref = eq + (theta0 - eq) * np.exp(-k / b * (t[i] - t_entry))
         theta_ref = float(np.clip(theta_ref, 8.0, 80.0))
         ref_prev = theta_ref
 

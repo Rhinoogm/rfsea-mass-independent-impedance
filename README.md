@@ -33,10 +33,15 @@ Peak swing flexion across load masses 2 / 4 / 6 kg:
 
 | Controller | 2 kg | 4 kg | 6 kg | Spread |
 |---|---|---|---|---|
-| Fixed nominal 2 kg | 41.4° | 36.0° | 31.1° | 10.4° |
-| RLS-adaptive | 41.5° | 42.7° | 42.7° | 1.2° |
+| Fixed nominal 2 kg | 42.0° | 36.7° | 31.9° | 10.1° |
+| RLS-adaptive | 42.1° | 43.6° | 43.8° | 1.7° |
 
-Mass estimates converge to 2.00 / 3.97 / 5.93 kg.
+Mass estimates converge to 2.00 / 3.97 / 5.91 kg.
+
+Effective stiffness check (fixed gait state, ±1 Nm external torque,
+2 kg load): stance 5.75 Nm/deg vs 5.0 set, pre-swing 1.14 vs 1.0 set —
+the residual error comes from the force-tracking loop, not the
+impedance law.
 
 ![Simulation result](prosthesis_impedance.png)
 
